@@ -1,0 +1,38 @@
+terrain_analysis:
+  ros__parameters:
+    scanVoxelSize: 0.05                 # 体素下采样尺寸(m)；调大=更快但更稀疏，调小=细节多但计算量大
+    decayTime: 0.5                      # 远场点保留时间(s)；调大=障碍更稳定但旧障碍残留更久，调小=清除更快但易闪烁
+    noDecayDis: 3.0                     # 近场范围(m)，范围内使用 nearFieldMaxAge，范围外使用 decayTime
+    clearingDis: 1.0                    # 手动清理半径(m)，在收到清理指令后生效
+    useSorting: True                    # 用分位点估计地面；True适合坡面，False用最低点且更易受低点噪声影响
+    quantileZ: 0.2                      # 地面分位数(0~1)；调小=地面更低、矮障碍更易凸显，调大=更宽松但可能吞掉矮障碍
+    considerDrop: False                 # 是否把凹陷取绝对高度；True能检测坑洼，但会把下凹也当障碍
+    limitGroundLift: False              # 是否限制地面抬升；True可防止障碍物抬高地面估计
+    maxGroundLift: 0.3                  # 地面最大抬升(m)；调小=更不易把障碍当地面，调大=更适应陡坡
+    clearDyObs: True                    # 是否清除动态障碍；False=投影更稳定，True=动态物体离开后清除更快
+    minDyObsDis: 0.5                    # 动态判断最小距离(m)；调大=更多近处点不参与动态判断
+    minDyObsAngle: 5.0                  # 动态判断最小仰角(度)；调小=更容易判为动态并清除
+    minDyObsRelZ: -0.3                  # 动态判断的相对高度偏置(m)；调大/调小会改变动态判定高度基准
+    absDyObsRelZThre: 0.15              # 近似水平点高度阈值(m)；调大=更多点被视为动态清除
+    minDyObsVFOV: -28.0                 # 动态点垂直视场下限(度)；范围调宽=清除更多点
+    maxDyObsVFOV: 33.0                  # 动态点垂直视场上限(度)；范围调宽=清除更多点
+    minDyObsPointNum: 3                 # 动态点数量门槛；调小=更容易清除，调大=更不易误清除
+    noDataObstacle: False               # 无点云栅格是否当障碍；True更保守，False更通行
+    noDataBlockSkipNum: 0               # 无数据障碍扩散跳过次数；调大=忽略更多无数据区域
+    minBlockPointNum: 10                 # 栅格最少点数；调小=稀疏/矮障碍更易投影，但噪声增多
+    vehicleHeight: 0.5                  # 允许处理的最大相对高度(m)；调大=保留更高障碍，调小=过滤高点更多
+    voxelPointUpdateThre: 100           # 体素累计点数更新门槛；调小=更新更快，调大=更省算力但响应慢
+    voxelTimeUpdateThre: 1.0            # 体素时间更新门槛(s)；调小=更新更频繁，调大=更新更慢
+    minRelZ: -1.5                       # 有效点相对Z下限(m)；调小=保留更低点
+    maxRelZ: 0.5                        # 有效点相对Z上限(m)；调大=保留更高点
+    disRatioZ: 0.2                      # 随距离扩大的Z范围比例；调大=远处允许更宽高度范围
+    nearFieldMaxAge: 2.0                # 近场点最大生命周期(s)，必须有限且不小于 decayTime
+    maxCachedPointsPerTerrainVoxel: 4000 # 每个地形体素整理后最多保留的点数
+    enableVisibilityClearing: false      # 预留：基于可见射线清除，第一版不启用
+    visibilityConfirmFrames: 2           # 预留：连续确认帧数
+    visibilityRangeMargin: 0.15          # 预留：射线清除距离裕量(m)
+    useLocalPlaneFit: true               # 使用邻域局部地面平面拟合
+    planeFitRadius: 0.6                  # 局部拟合半径(m)
+    planeFitMinPoints: 6                 # 最少拟合地面体素数
+    planeFitMaxSlopeDeg: 35.0            # 允许的最大地面坡度(deg)
+    planeFitResidualThreshold: 0.08      # 局部平面RMS残差阈值(m)

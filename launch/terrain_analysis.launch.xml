@@ -1,0 +1,6 @@
+<launch>
+  <arg name="params_file" default="$(find-pkg-share qiqi_terrain_analysis)/config/terrain_analysis.yaml" />
+  <node pkg="qiqi_terrain_analysis" exec="terrainAnalysis" name="terrain_analysis" output="screen">
+    <param from="$(var params_file)" />
+  </node>
+</launch>
